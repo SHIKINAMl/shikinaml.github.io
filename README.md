@@ -1,110 +1,43 @@
-# My Portfolio
+# Shikinami Portfolio
 
-## 現在のファイル構成
+https://shikinaml.github.io/
+
+1 ページ構成のポートフォリオサイトです。
+
+## ページの構成
+
+| セクション | 内容 |
+| --- | --- |
+| Hero | 名前と一言、作品数などの数字 |
+| Works | 作品一覧。絞り込み、詳細のモーダル、GitHub Pages の作品はその場で遊べる |
+| Skills | 使ってきた技術。数字はその技術を使った作品の数で、押すとその作品だけを表示する |
+| Contact | 連絡フォーム（GAS 経由でメール送信）とメール・GitHub へのリンク |
+
+## ファイル構成
 
 ```text
 .
-├─ index.html
-├─ .nojekyll
-├─ common/
-│  ├─ components/
-│  │  ├─ header.html
-│  │  └─ footer.html
-│  ├─ css/
-│  │  └─ base.css
-│  └─ js/
-│     └─ layout.js
-├─ home/
-│  ├─ index.html
-│  ├─ style.css
-│  └─ script.js
-├─ about/
-│  ├─ index.html
-│  ├─ style.css
-│  └─ script.js
-├─ works/
-│  ├─ index.html
-│  ├─ style.css
-│  └─ script.js
-├─ contact/
-│  ├─ index.html
-│  ├─ style.css
-│  └─ script.js
-├─ gas/
-│  ├─ Code.gs
-│  └─ README.md
-├─ README.md
-└─ assets/
-   └─ images/
-      └─ works/
-         └─ .gitkeep
+├─ index.html          … ページ本体
+├─ assets/
+│  ├─ css/style.css    … 見た目とアニメーション
+│  ├─ js/works.js      … 作品の読み込み・カード・絞り込み・モーダル・ブラウザで遊ぶ
+│  ├─ js/main.js       … ヘッダー、スクロールの演出、使ってきた技術、連絡フォーム
+│  └─ favicon.svg
+├─ home/ about/ works/ contact/
+│                      … 旧ページの URL。新しいページの該当位置へ転送する
+├─ gas/                … Google Apps Script（作品データの配信と連絡フォーム）
+└─ .nojekyll
 ```
 
-## サイト全体構成
+## 作品データの更新
 
-- Home（トップ）
-- About
-- Works
-- Contact
+作品はスプレッドシートの `works` シートで管理し、GAS が JSON で返します（列の説明は [gas/README.md](gas/README.md)）。
+シートを書き換えると、サイトを開き直すだけで反映されます。
 
-共通要素（全ページ共通）
+- `links` に `https://〜.github.io/〜/` があれば「ブラウザで遊べる」作品になる
+- `imageUrl` は Google Drive のファイル ID
+- `date` に `2026/12` のように年月だけを書くとシートが日付と解釈するので、`'2026/12` のように先頭に `'` を付ける
 
-- ヘッダー（ロゴ/サイト名、グローバルナビ）
-- フッター（著作権表記、SNS/外部リンク）
-- モバイル対応ナビゲーション
+## 使ってきた技術の更新
 
-## Aboutページ
-
-掲載内容
-
-- 自己紹介・経歴
-- スキル一覧
-- 得意な業種・制作スタイル
-
-推奨セクション例
-
-- プロフィール（名前、活動領域、簡単な紹介文）
-- 経歴（時系列）
-- スキル（言語/フレームワーク/デザインツール）
-- 制作スタンス（得意ジャンル、価値提供できること）
-
-## Worksページ（実績一覧）
-
-各作品に含める項目
-
-- スクリーンショット（PC・スマホ）
-- 目的
-- 使用技術
-- 工夫したポイント
-- サイトURL（公開している場合）
-
-作品カードの推奨フォーマット
-
-- タイトル
-- サムネイル（PC/スマホ）
-- 概要（1-2文）
-- 技術タグ
-- 詳細（目的、工夫）
-- リンク（サイトURL/GitHub）
-
-## Contactページ
-
-掲載内容
-
-- フォーム（Googleフォーム埋め込み）
-- メールアドレス
-- GitHubアカウント
-
-推奨セクション例
-
-- 問い合わせ導線（短い案内文）
-- Googleフォーム埋め込み
-- 直接連絡先（メール）
-- GitHubリンク
-
-## 次の実装ステップ
-
-- Worksページのスクリーンショット差し替え（`assets/images/works/`）
-- WorksページのサイトURLを実URLへ更新
-- ContactページへGoogleフォームのiframeを埋め込み
-- ContactページのメールアドレスとGitHubアカウントを実情報へ更新
+`assets/js/main.js` の `SKILL_GROUPS` を書き換えます。作品の「使用技術」「タグ」と名前が一致すると、その作品数が数えられます。

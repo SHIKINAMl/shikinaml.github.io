@@ -4,17 +4,172 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shikinami Portfolio</title>
-    <meta name="description" content="Shikinamiのポートフォリオサイトです。" />
-    <link rel="icon" type="image/svg+xml" href="common/favicon.svg" />
+    <meta name="description" content="敷波 佳翼（Keisuke Shikinami）のポートフォリオ。ゲーム、AI、ロボットなどの作品と、使ってきた技術をまとめています。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shikinami Portfolio" />
+    <meta property="og:description" content="ゲームや AI、ちょっとしたロボットまで。触って遊べるものをつくっています。" />
+    <meta property="og:url" content="https://shikinaml.github.io/" />
+    <meta name="theme-color" content="#f6f3ee" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />
-    <meta http-equiv="refresh" content="0; url=home/" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body>
-    <script>
-        window.location.replace("home/");
-    </script>
+    <a class="skip-link" href="#works">作品一覧へ移動</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="ページの先頭へ">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span class="brand-name">Shikinami</span>
+            </a>
+            <nav class="site-nav" id="siteNav" aria-label="ページ内の移動">
+                <a href="#works" data-nav="works">Works</a>
+                <a href="#skills" data-nav="skills">Skills</a>
+                <a href="#contact" data-nav="contact">Contact</a>
+            </nav>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="メニューを開く">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="blob blob-1"></span>
+                <span class="blob blob-2"></span>
+                <span class="blob blob-3"></span>
+                <div class="hero-dots"></div>
+            </div>
+
+            <div class="container hero-inner">
+                <p class="hero-eyebrow hero-in" style="--d: 0">Portfolio</p>
+                <h1 class="hero-title" id="heroTitle">
+                    <span class="hero-name" data-split>敷波 佳翼</span>
+                    <span class="hero-roman hero-in" style="--d: 6">Keisuke Shikinami</span>
+                </h1>
+                <p class="hero-lead hero-in" style="--d: 8">
+                    ゲームや AI、ちょっとしたロボットまで。<br />
+                    触って遊べるものをつくっています。
+                </p>
+                <div class="hero-actions hero-in" style="--d: 10">
+                    <a class="button is-primary" href="#works">作品を見る <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="button" href="https://github.com/shikinaml" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                    </a>
+                </div>
+                <dl class="hero-stats hero-in" style="--d: 12">
+                    <div>
+                        <dt>作品</dt>
+                        <dd data-stat="works">–</dd>
+                    </div>
+                    <div>
+                        <dt>ブラウザで遊べる</dt>
+                        <dd data-stat="playable">–</dd>
+                    </div>
+                    <div>
+                        <dt>使ってきた技術</dt>
+                        <dd data-stat="skills">–</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <a class="scroll-cue" href="#works" aria-label="作品までスクロール"><span></span></a>
+        </section>
+
+        <section class="section" id="works" aria-labelledby="worksTitle">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Works</p>
+                    <h2 id="worksTitle">作品</h2>
+                    <p class="section-lead">カードを選ぶと詳しい説明が開きます。<span class="lead-badge">▶ ブラウザで遊べる</span> 作品は、その場でプレイできます。</p>
+                </div>
+                <div class="work-filters reveal" id="workFilters" role="toolbar" aria-label="作品の絞り込み"></div>
+                <div class="works-grid" id="worksGrid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="skills" aria-labelledby="skillsTitle">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Skills</p>
+                    <h2 id="skillsTitle">使ってきた技術</h2>
+                    <p class="section-lead">数字は、その技術を使った作品の数です。押すと、その作品だけを一覧に表示します。</p>
+                </div>
+                <div class="skill-groups" id="skillGroups"></div>
+            </div>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contactTitle">
+            <div class="container contact-layout">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Contact</p>
+                    <h2 id="contactTitle">連絡先</h2>
+                    <p class="section-lead">作品の感想やご連絡は、フォームかメールからお気軽にどうぞ。</p>
+                    <ul class="contact-links">
+                        <li>
+                            <a href="mailto:myukku1213@gmail.com">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>myukku1213@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/shikinaml" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>github.com/shikinaml</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact-form reveal" id="contactForm" novalidate>
+                    <div class="field">
+                        <label for="contactName">お名前</label>
+                        <input id="contactName" name="name" type="text" autocomplete="name" required />
+                    </div>
+                    <div class="field">
+                        <label for="contactEmail">メールアドレス</label>
+                        <input id="contactEmail" name="email" type="email" autocomplete="email" required />
+                    </div>
+                    <div class="field">
+                        <label for="contactMessage">メッセージ</label>
+                        <textarea id="contactMessage" name="message" rows="6" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button is-primary" type="submit">送信する <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                        <p class="form-note" id="formNote" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <small>&copy; <span id="year"></span> shikinami</small>
+            <a class="to-top" href="#top">ページの先頭へ <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <div class="modal" id="workModal" hidden>
+        <div class="modal-overlay" data-close-modal></div>
+        <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-topbar">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" type="button" data-close-modal aria-label="閉じる">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/works.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 </html>
