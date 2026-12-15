@@ -17,8 +17,7 @@
             icon: "fa-code",
             items: [
                 { name: "Python" },
-                // Unity の作品は C# で書いているので、Unity も C# として数える
-                { name: "C#", aliases: ["C#", "Unity"] },
+                { name: "C#" },
                 { name: "C++" },
                 { name: "TypeScript" },
                 { name: "JavaScript" },
@@ -28,19 +27,19 @@
             ],
         },
         {
-            title: "ゲームエンジン",
+            title: "ゲームエンジン・ライブラリ",
             icon: "fa-gamepad",
-            items: [{ name: "Unity" }, { name: "Godot" }, { name: "Photon" }],
+            items: [{ name: "Unity" }, { name: "Godot" }, { name: "Pygame" }, { name: "Tkinter" }],
         },
         {
             title: "AI・画像処理",
             icon: "fa-brain",
             items: [
                 { name: "PyTorch" },
-                { name: "NumPy" },
                 { name: "強化学習" },
                 { name: "MediaPipe" },
                 { name: "OpenCV" },
+                { name: "生成AI", aliases: ["生成AI", "コード生成AI"] },
             ],
         },
         {
@@ -48,37 +47,29 @@
             icon: "fa-globe",
             items: [
                 { name: "React" },
+                { name: "Node.js" },
                 { name: "WebAssembly" },
                 { name: "WebSocket" },
-                { name: "Starlette" },
-                { name: "PeerJS" },
-                { name: "Node.js" },
+                { name: "WebRTC" },
+                { name: "Photon" },
                 { name: "PostgreSQL" },
             ],
         },
         {
-            title: "アプリ・ハードウェア",
+            title: "ハードウェア",
             icon: "fa-microchip",
-            items: [
-                { name: "PySide6" },
-                { name: "Tkinter" },
-                { name: "M5Stack" },
-                { name: "ESP32" },
-                { name: "PlatformIO" },
-            ],
+            items: [{ name: "M5Stack" }],
         },
         {
             title: "サービス・ツール",
             icon: "fa-toolbox",
             items: [
                 { name: "Git / GitHub", match: (work) => work.links.some((link) => /github\.com/i.test(link.url)) },
+                { name: "GitHub Actions" },
                 { name: "GitHub Pages", match: (work) => /github\.io/i.test(work.playUrl) },
                 { name: "Google Apps Script", aliases: ["Google Apps Script", "GAS"] },
                 { name: "Discord API" },
-                { name: "Vitest" },
-                { name: "Render" },
                 { name: "Blender" },
-                { name: "生成AI（Claude Code など）", aliases: ["コード生成AI", "Claude Code"] },
             ],
         },
     ];
