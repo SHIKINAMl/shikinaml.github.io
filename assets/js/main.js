@@ -263,6 +263,10 @@
         }
         const duration = 1100;
         const start = performance.now();
+        // 描画が止まっている環境（裏のタブなど）でも、最後は必ず正しい数字を出す
+        setTimeout(() => {
+            el.textContent = String(target);
+        }, duration + 300);
         const step = (now) => {
             const progress = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
